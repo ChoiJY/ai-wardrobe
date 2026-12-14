@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Wardrobe",
+    "slug": "ai-wardrobe",
+    "scheme": "wardrobe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.aiwardrobe" },
+    "android": { "package": "com.example.aiwardrobe", "edgeToEdgeEnabled": true }
+  }
+}

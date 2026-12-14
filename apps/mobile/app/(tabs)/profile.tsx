@@ -1,0 +1,7 @@
+import React from 'react';
+import { Alert, ScrollView, Text, View } from 'react-native';
+import { Page, Eyebrow, Title, Rule, Action } from '@/src/ui/components';
+import { useWardrobe } from '@/src/data/WardrobeContext';
+import { colors } from '@/src/ui/tokens';
+const rows=[['키','172 cm'],['체형','운동으로 발달한 상체와 하체'],['선호 핏','레귤러 스트레이트 · 세미와이드'],['피하고 싶은 핏','다리가 짧아 보이는 실루엣'],['기장 수선','원하지 않음'],['취향','밀리터리 · 아메카지 · 미니멀 · 디자이너 믹스']];
+export default function Profile(){const {reset}=useWardrobe();return <Page><ScrollView contentContainerStyle={{paddingTop:30,paddingBottom:35}}><Eyebrow>YOUR PROFILE</Eyebrow><Title>취향의 기준</Title><Text style={{color:colors.muted,fontSize:13,lineHeight:21,marginTop:12}}>내 몸과 스타일에 대한 정보</Text><View style={{marginTop:34}}>{rows.map(([k,v])=><View key={k}><Rule/><View style={{paddingVertical:17,flexDirection:'row',justifyContent:'space-between',gap:20}}><Text style={{fontSize:12,color:colors.muted,width:88}}>{k}</Text><Text style={{fontSize:13,color:colors.ink,flex:1,textAlign:'right',lineHeight:19}}>{v}</Text></View></View>)}</View><View style={{marginTop:32,backgroundColor:'#EAE7E0',padding:17}}><Text style={{fontSize:12,color:colors.ink}}>개인 기록은 이 기기에 저장됩니다.</Text><Text style={{fontSize:11,color:colors.muted,lineHeight:17,marginTop:6}}>상품 실측과 추천을 위한 외부 연결은 아직 적용되지 않았습니다.</Text></View><View style={{marginTop:24}}><Action label="샘플 데이터 초기화" secondary onPress={()=>Alert.alert('샘플 데이터 초기화','수정한 착용 기록을 초기 상태로 되돌릴까요?',[{text:'취소',style:'cancel'},{text:'초기화',style:'destructive',onPress:reset}])}/></View></ScrollView></Page>}
